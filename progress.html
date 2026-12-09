@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress | Level Up English</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #17233c;
+            padding: 40px 8%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+
+        header h2 {
+            color: #315bd6;
+        }
+
+        nav a {
+            color: #17233c;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .intro {
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #667085;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(30, 50, 90, 0.06);
+        }
+
+        .card p {
+            color: #667085;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-size: 38px;
+            color: #315bd6;
+        }
+
+        .note {
+            margin-top: 35px;
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 13px 22px;
+            background: #315bd6;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 6%;
+            }
+
+            .intro h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Level Up English</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="vocabulary.html">Vocabulary</a>
+            <a href="grammar.html">Grammar</a>
+            <a href="quiz.html">Quiz</a>
+        </nav>
+    </header>
+
+    <section class="intro">
+        <h1>My Progress</h1>
+        <p>Track your English learning journey.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Tests completed</p>
+            <h2 id="attempts">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Best score</p>
+            <h2 id="best">0/10</h2>
+        </div>
+
+        <div class="card">
+            <p>Last score</p>
+            <h2 id="last">0/10</h2>
+        </div>
+
+    </section>
+
+    <p class="note" id="note">
+        Your learning statistics will appear here after you complete a quiz.
+    </p>
+
+    <a class="back" href="index.html">Back to Home</a>
+
+    <script>
+        const attempts = Number(localStorage.getItem("quizAttempts")) || 0;
+        const best = Number(localStorage.getItem("quizBestScore")) || 0;
+        const last = Number(localStorage.getItem("quizLastScore")) || 0;
+
+        document.getElementById("attempts").textContent = attempts;
+        document.getElementById("best").textContent = best + "/10";
+        document.getElementById("last").textContent = last + "/10";
+
+        if (attempts > 0) {
+            document.getElementById("note").textContent =
+                "Great work! Keep practising and improving your English.";
+        }
+    </script>
+
+</body>
+</html>

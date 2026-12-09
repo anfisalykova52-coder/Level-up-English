@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Quiz | Level Up English</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f7f8fc;
+    color: #202b46;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: white;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f6;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #304b91;
+}
+
+nav a {
+    text-decoration: none;
+    color: #39445e;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.label {
+    color: #5975b9;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #778198;
+    line-height: 1.7;
+}
+
+.quiz-container {
+    max-width: 750px;
+    margin: 20px auto 70px;
+    padding: 20px;
+}
+
+.question {
+    background: white;
+    border: 1px solid #edf0f6;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.question h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.option {
+    display: block;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #e4e8f1;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #f1f4fb;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: #304b91;
+}
+
+button {
+    background: #304b91;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #243b78;
+}
+
+.result {
+    display: none;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.result h2 {
+    color: #304b91;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #9ba3b3;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Level Up English</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="grammar.html">Grammar</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="label">TEST YOUR KNOWLEDGE</div>
+    <h1>Mini English Quiz</h1>
+    <p>Проверь свои знания английского языка.<br>
+    Choose the correct answer and see your result!</p>
+</section>
+
+<main class="quiz-container">
+
+<form id="quizForm">
+
+<div class="question">
+<h2>1. What does "Achieve" mean?</h2>
+<label class="option"><input type="radio" name="q1" value="a"> Забывать</label>
+<label class="option"><input type="radio" name="q1" value="b"> Достигать</label>
+<label class="option"><input type="radio" name="q1" value="c"> Объяснять</label>
+<label class="option"><input type="radio" name="q1" value="d"> Выбирать</label>
+</div>
+
+<div class="question">
+<h2>2. Choose the correct form: She ___ to school every day.</h2>
+<label class="option"><input type="radio" name="q2" value="a"> go</label>
+<label class="option"><input type="radio" name="q2" value="b"> going</label>
+<label class="option"><input type="radio" name="q2" value="c"> goes</label>
+<label class="option"><input type="radio" name="q2" value="d"> gone</label>
+</div>
+
+<div class="question">
+<h2>3. What is the opposite of "Confident"?</h2>
+<label class="option"><input type="radio" name="q3" value="a"> Insecure</label>
+<label class="option"><input type="radio" name="q3" value="b"> Reliable</label>
+<label class="option"><input type="radio" name="q3" value="c"> Successful</label>
+<label class="option"><input type="radio" name="q3" value="d"> Convenient</label>
+</div>
+
+<div class="question">
+<h2>4. Choose the correct sentence.</h2>
+<label class="option"><input type="radio" name="q4" value="a"> I has a book.</label>
+<label class="option"><input type="radio" name="q4" value="b"> I have a book.</label>
+<label class="option"><input type="radio" name="q4" value="c"> I having a book.</label>
+<label class="option"><input type="radio" name="q4" value="d"> I haves a book.</label>
+</div>
+
+<div class="question">
+<h2>5. What does "Nevertheless" mean?</h2>
+<label class="option"><input type="radio" name="q5" value="a"> Например</label>
+<label class="option"><input type="radio" name="q5" value="b"> Поэтому</label>
+<label class="option"><input type="radio" name="q5" value="c"> Тем не менее</label>
+<label class="option"><input type="radio" name="q5" value="d"> Вдобавок</label>
+</div>
+
+<div class="question">
+<h2>6. Choose the correct form: I ___ my homework yesterday.</h2>
+<label class="option"><input type="radio" name="q6" value="a"> do</label>
+<label class="option"><input type="radio" name="q6" value="b"> did</label>
+<label class="option"><input type="radio" name="q6" value="c"> done</label>
+<label class="option"><input type="radio" name="q6" value="d"> doing</label>
+</div>
+
+<div class="question">
+<h2>7. What does "Reliable" mean?</h2>
+<label class="option"><input type="radio" name="q7" value="a"> Надёжный</label>
+<label class="option"><input type="radio" name="q7" value="b"> Сложный</label>
+<label class="option"><input type="radio" name="q7" value="c"> Быстрый</label>
+<label class="option"><input type="radio" name="q7" value="d"> Громкий</label>
+</div>
+
+<div class="question">
+<h2>8. Choose the correct option: They ___ watching TV now.</h2>
+<label class="option"><input type="radio" name="q8" value="a"> is</label>
+<label class="option"><input type="radio" name="q8" value="b"> am</label>
+<label class="option"><input type="radio" name="q8" value="c"> are</label>
+<label class="option"><input type="radio" name="q8" value="d"> be</label>
+</div>
+
+<div class="question">
+<h2>9. What does "Significant" mean?</h2>
+<label class="option"><input type="radio" name="q9" value="a"> Незначительный</label>
+<label class="option"><input type="radio" name="q9" value="b"> Значительный</label>
+<label class="option"><input type="radio" name="q9" value="c"> Случайный</label>
+<label class="option"><input type="radio" name="q9" value="d"> Необычный</label>
+</div>
+
+<div class="question">
+<h2>10. Choose the correct sentence.</h2>
+<label class="option"><input type="radio" name="q10" value="a"> She have finished her work.</label>
+<label class="option"><input type="radio" name="q10" value="b"> She finish her work.</label>
+<label class="option"><input type="radio" name="q10" value="c"> She has finished her work.</label>
+<label class="option"><input type="radio" name="q10" value="d"> She finishing her work.</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">Check My Answers</button>
+
+</form>
+
+<div class="result" id="result">
+    <h2>Your Result</h2>
+    <p id="score"></p>
+    <p id="message"></p>
+</div>
+
+</main>
+
+<footer>
+©️ 2026 Level Up English — Learn something new every day.
+</footer>
+
+<script>
+function checkAnswers() {
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c",
+        q6: "b",
+        q7: "a",
+        q8: "c",
+        q9: "b",
+        q10: "c"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const previousAttempts = Number(localStorage.getItem("quizAttempts")) || 0;
+    const previousBest = Number(localStorage.getItem("quizBestScore")) || 0;
+
+    localStorage.setItem("quizAttempts", previousAttempts + 1);
+    localStorage.setItem("quizBestScore", Math.max(previousBest, score));
+    localStorage.setItem("quizLastScore", score);
+    document.getElementById("result").style.display = "block";
+    document.getElementById("score").textContent =
+        "You got " + score + " out of 10 correct answers!";
+
+    let message = "";
+
+    if (score === 10) {
+        message = "Excellent! Perfect result!";
+    } else if (score >= 7) {
+        message = "Great job! Keep learning!";
+    } else if (score >= 4) {
+        message = "Good effort! Practice makes progress.";
+    } else {
+        message = "Don't give up! Try again and improve your English.";
+    }
+
+    document.getElementById("message").textContent = message;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
